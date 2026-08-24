@@ -37,7 +37,7 @@ import { ActivityHistory } from './components/ActivityHistory';
 import { ImportSpreadsheetModal } from './components/ImportSpreadsheetModal';
 import { Sidebar, NavigationTab } from './components/Sidebar';
 import { CasaDashboard } from './components/CasaDashboard';
-import { sincronizarLancamentoComExcel } from './services/powerAutomate';
+import { sincronizarLancamentoComExcel, buscarLancamentosDoExcel } from './services/powerAutomate';
 
 // Helper to ensure all Demanda records have unique numeric IDs
 function ensureUniqueDemandaIds(items: Demanda[]): Demanda[] {
@@ -139,6 +139,15 @@ export default function App() {
       localStorage.setItem('colaboradores_backoffice_v2', JSON.stringify(COLABORADORES));
       setColaboradores(COLABORADORES);
     }
+
+    // Busca dados remotos da planilha via Power Automate (se configurado)
+    buscarLancamentosDoExcel().then((remotos) => {
+      if (remotos && remotos.length > 0) {
+        const sanitized = ensureUniqueDemandaIds(remotos);
+        setDemandas(sanitized);
+        localStorage.setItem('demandas_backoffice_v2', JSON.stringify(sanitized));
+      }
+    });
   }, []);
 
   // 2. Real-time Digital Clock Ticker
