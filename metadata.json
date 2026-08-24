@@ -1,0 +1,6 @@
+{
+  "name": "Produtividade Backoffice",
+  "description": "Painel de controle com menu lateral (Sidebar), Dashboard completo com todos os indicadores separados por casa (Sesc, Senac, Integrado), importação/exportação de planilhas Excel e controle de produtividade do Backoffice da Fecomércio CE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
